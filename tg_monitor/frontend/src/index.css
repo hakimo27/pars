@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #0b0d12;
+  color: #dadce5;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Фирменный фоновый градиент — мягкое свечение в углах, без давящих линий */
+.brand-bg-grad {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgb(99 102 241 / 0.08), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 95% 100%, rgb(99 102 241 / 0.05), transparent 55%),
+    #0b0d12;
+}
+
+/* Скроллбары: тонкие, почти невидимые */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.06); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(255 255 255 / 0.12); }
+
+/* Фокус-кольцо акцентного цвета */
+*:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Брендовый pill — почти прозрачная граница, фон-стеклянный */
+.pill {
+  display: inline-flex; align-items: center; gap: 0.25rem;
+  padding: 0.125rem 0.5rem; border-radius: 9999px;
+  font-size: 0.6875rem; line-height: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.04);
+  background: rgb(255 255 255 / 0.02);
+}
+
+/* Глобально мягкие разделители — снимаем «белые полосы» с таблиц/карт.
+ * Любой border/divide на тёмном фоне получает низкую насыщенность. */
+.divide-soft > * + * { border-color: rgb(255 255 255 / 0.04) !important; }
+
+/* Карточный «hairline» под/над секциями — еле заметный градиент вместо линии */
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent);
+  border: 0;
+}
+
+/* === motion ============================================================ */
+@keyframes fadeIn {
+  from { opacity: 0 } to { opacity: 1 }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(8px) } to { opacity: 1; transform: translateX(0) }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0 } 100% { background-position: 200% 0 }
+}
+.shimmer-bg {
+  background: linear-gradient(110deg, transparent 40%, rgba(255,255,255,0.04) 50%, transparent 60%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
+
+/* Selection accent */
+::selection {
+  background: rgb(99 102 241 / 0.3);
+  color: #f0f1ff;
+}
+
+
+/* === motion ============================================================ */
+@keyframes fadeIn {
+  from { opacity: 0 } to { opacity: 1 }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(8px) } to { opacity: 1; transform: translateX(0) }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0 } 100% { background-position: 200% 0 }
+}
+.shimmer-bg {
+  background: linear-gradient(110deg, transparent 40%, rgba(255,255,255,0.04) 50%, transparent 60%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
+
+/* Selection accent */
+::selection {
+  background: rgb(99 102 241 / 0.3);
+  color: #f0f1ff;
+}

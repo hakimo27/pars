@@ -1,0 +1,24 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# env / sessions
+.env
+*.session
+*.session-journal
+tg_session*
+
+# db
+*.db
+*.db-journal
+data_db/
+
+# node
+node_modules/
+dist/
+.vite/
+
+# os
+.DS_Store
